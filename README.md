@@ -8,10 +8,7 @@
 
 ## Download
 
-The latest published release is **v1.5.0**. 
-
-[Download Super Smash Bros. Python Edition v1.4.0](https://github.com/TheOdysseyGamer64/Super-Smash-Bros-Python-Edition/archive/refs/tags/1.5.0.zip)
-
+The latest published release is **v1.5.0**.
 You can also browse the project's [Releases](https://github.com/TheOdysseyGamer64/Super-Smash-Bros-Python-Edition/releases) page.
 
 ## Features
