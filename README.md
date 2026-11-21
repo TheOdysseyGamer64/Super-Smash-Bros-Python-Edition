@@ -9,7 +9,7 @@
 ## Download
 
 The latest published release is **v1.5.0**.
-You can also browse the project's [Releases](https://github.com/TheOdysseyGamer64/Super-Smash-Bros-Python-Edition/releases) page.
+You can look to the project's [Releases](https://github.com/TheOdysseyGamer64/Super-Smash-Bros-Python-Edition/releases) page to browse previous releases.
 
 ## Features
 
@@ -41,11 +41,11 @@ The current development code includes resource mechanics for several fighters:
 | Little Mac | KO Meter and KO Punch |
 | Terry | GO! moves become available at low HP |
 
-Resource values, costs, and effects are part of the game's balancing and may change as v1.5.0 development continues.
+Resource values, costs, and effects are part of the game's balancing and may change as the game's development continues.
 
 ### Final Smash
 
-Build the Final Smash Meter during battle. Once it reaches **100%**, a Final Smash becomes available, provided it has not already been used.
+Build the Final Smash Meter during battle. Once it reaches **100%**, a Final Smash becomes available, which can inflict serious damage.
 
 ### Cloud: Limit Gauge
 
@@ -127,7 +127,7 @@ Screenshots show earlier gameplay and may not reflect every change in the curren
 
 This is a **fan-made, non-commercial project** inspired by Super Smash Bros. Super Smash Bros. and its characters are the property of their respective copyright and trademark holders. This project is not affiliated with, endorsed by, or sponsored by Nintendo or any other rights holder.
 
-There may still be bugs. The project is a learning experience, and fixes and improvements will continue as development progresses.
+There may still be bugs, and I'll try my best to fix them ASAP. 
 
 ---
 
