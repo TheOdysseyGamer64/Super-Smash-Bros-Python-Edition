@@ -2,7 +2,7 @@
 
 Notable changes to **Super Smash Bros. Python Edition** are recorded here.
 
-## [Unreleased] — v1.5.0 development
+## [Released] — v1.5.0 development
 
 ### Added
 - Fighter-specific resource mechanics for Mario, Luigi, Sora, Mii Swordfighter, Duck Hunt Duo, Ness, Kirby, Kazuya, and R.O.B.
