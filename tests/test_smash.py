@@ -255,3 +255,33 @@ def test_rob_fuel_empowers_thruster(monkeypatch):
     assert damage == 13
     assert resource_value(fighter) == 0
 
+
+def test_enemy_can_empower_move():
+    from smash import enemy_can_empower_move
+
+    mario = create_fighter("Mario")
+    assert enemy_can_empower_move(mario, "neutral") is False
+
+    gain_resource(mario, 1)
+    assert enemy_can_empower_move(mario, "neutral") is True
+
+
+def test_enemy_can_empower_move_checks_resource_cost():
+    from smash import enemy_can_empower_move
+
+    sora = create_fighter("Sora")
+
+    assert enemy_can_empower_move(sora, "side") is True
+
+    sora["resources"]["magic_points"] = 19
+    assert enemy_can_empower_move(sora, "side") is False
+
+
+def test_enemy_can_empower_move_rejects_unpowered_moves():
+    from smash import enemy_can_empower_move
+
+    kazuya = create_fighter("Kazuya")
+    gain_resource(kazuya, 49)
+
+    assert enemy_can_empower_move(kazuya, "down") is False
+
