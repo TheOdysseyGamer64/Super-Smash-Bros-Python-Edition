@@ -285,6 +285,17 @@ def charge_round_resource(fighter):
     """Apply configured round gains, including Kazuya's damage-driven Rage."""
     name = fighter["name"]
 
+    if name in {"Cloud", "Little Mac", "Terry"}:
+        return 0
+
+    if name == "Kazuya":
+        missing_hp = CHARACTERS[name]["hp"] - fighter["hp"]
+        amount = min(25, 10 + (missing_hp + 4) // 5)
+        return gain_resource(fighter, amount)
+
+    return gain_resource(fighter)
+
+
 def announce_resource_gain(fighter, amount):
     """Display a message when a fighter gains a resource."""
     if amount <= 0:
@@ -297,23 +308,6 @@ def announce_resource_gain(fighter, amount):
         f"{fighter['name']} gained "
         f"{amount} {label}!"
     )
-    
-    if name in {"Cloud", "Little Mac", "Terry"}:
-        return 0
-
-    if name == "Kazuya":
-        missing_hp = CHARACTERS[name]["hp"] - fighter["hp"]
-        amount = min(25, 10 + (missing_hp + 4) // 5)
-        return gain_resource(fighter, amount)
-
-    return gain_resource(fighter)
-
-    if name == "Kazuya":
-        missing_hp = CHARACTERS[name]["hp"] - fighter["hp"]
-        gain_resource(fighter, min(25, 10 + (missing_hp + 4) // 5))
-        return
-
-    gain_resource(fighter)
 
 
 def display_resource(fighter):
