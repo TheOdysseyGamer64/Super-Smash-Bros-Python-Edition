@@ -563,6 +563,26 @@ def calculate_damage(player, move):
 
     return move_name, damage, critical
 
+def enemy_can_empower_move(enemy, move):
+    """Check whether the CPU has enough resources to empower a move."""
+    name = enemy["name"]
+    available = resource_value(enemy)
+
+    empowerment_costs = {
+        "Mario": {"neutral": 1},
+        "Luigi": {"side": 1},
+        "Sora": {"side": 20, "up": 20, "down": 20},
+        "Mii Swordfighter": {"side": 1, "up": 1},
+        "Duck Hunt Duo": {"neutral": 1, "side": 1, "down": 1},
+        "Ness": {"neutral": 15, "side": 15, "up": 15},
+        "Kirby": {"neutral": 1, "side": 1, "up": 1},
+        "R.O.B.": {"up": 20, "down": 20},
+        "Kazuya": {"down": 50},
+    }
+
+    cost = empowerment_costs.get(name, {}).get(move)
+    return cost is not None and available >= cost
+
 
 def enemy_choose_move(enemy, player):
 
