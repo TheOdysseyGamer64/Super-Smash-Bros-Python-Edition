@@ -281,12 +281,32 @@ def spend_resource(fighter, amount):
     resources[key] = current - amount
     return True
 
-
 def charge_round_resource(fighter):
     """Apply configured round gains, including Kazuya's damage-driven Rage."""
     name = fighter["name"]
-    if name in {"Cloud", "Little Mac", "Terry"}:
+
+def announce_resource_gain(fighter, amount):
+    """Display a message when a fighter gains a resource."""
+    if amount <= 0:
         return
+
+    config = CHARACTERS[fighter["name"]].get("resource", {})
+    label = config.get("label", "Resource")
+
+    print(
+        f"{fighter['name']} gained "
+        f"{amount} {label}!"
+    )
+    
+    if name in {"Cloud", "Little Mac", "Terry"}:
+        return 0
+
+    if name == "Kazuya":
+        missing_hp = CHARACTERS[name]["hp"] - fighter["hp"]
+        amount = min(25, 10 + (missing_hp + 4) // 5)
+        return gain_resource(fighter, amount)
+
+    return gain_resource(fighter)
 
     if name == "Kazuya":
         missing_hp = CHARACTERS[name]["hp"] - fighter["hp"]
@@ -1001,8 +1021,11 @@ def battle_round(player, enemy, round_number):
                 100
             )
 
-        charge_round_resource(player)
-        charge_round_resource(enemy)
+        player_gain = charge_round_resource(player)
+        enemy_gain = charge_round_resource(enemy)
+
+        announce_resource_gain(player, player_gain)
+        announce_resource_gain(enemy, enemy_gain)
 
         if player_move == "final":
             player["used_final"] = True
