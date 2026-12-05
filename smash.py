@@ -628,6 +628,16 @@ def enemy_choose_move(enemy, player):
 
             return "down"
 
+    empowered_moves = [
+        move
+        for move in moves
+        if enemy_can_empower_move(enemy, move)
+    ]
+
+    if empowered_moves and random.random() < 0.65:
+        return random.choice(empowered_moves)
+
+
     if (
         enemy_name == "Ness"
         and enemy["hp"] <= 30
